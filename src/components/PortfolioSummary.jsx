@@ -20,56 +20,57 @@ export function PortfolioSummary({ stocks }) {
     .sort((a, b) => b.amount - a.amount);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-      <div className="bg-gradient-to-br from-primary-500 to-primary-700 p-6 rounded-xl shadow-md text-white">
-        <div className="flex justify-between items-start">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-4">
+      <div className="relative overflow-hidden bg-gradient-to-br from-primary-600 to-primary-900 p-6 rounded-2xl shadow-xl shadow-primary-900/20 text-white transform hover:-translate-y-1 transition-all duration-300">
+        <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full blur-2xl"></div>
+        <div className="flex justify-between items-start relative z-10">
           <div>
-            <p className="text-primary-100 text-sm font-medium mb-1">총 투자 금액</p>
-            <h3 className="text-3xl font-bold">
-              {totalInvested.toLocaleString()} <span className="text-xl font-normal">원</span>
+            <p className="text-primary-100 text-sm font-medium mb-1.5 opacity-90">총 투자 금액</p>
+            <h3 className="text-3xl font-bold tracking-tight">
+              {totalInvested.toLocaleString()} <span className="text-xl font-medium opacity-80">원</span>
             </h3>
           </div>
-          <div className="p-3 bg-white/20 rounded-lg backdrop-blur-sm">
+          <div className="p-3 bg-white/10 rounded-xl backdrop-blur-md border border-white/20 shadow-inner">
             <TrendingUp size={24} className="text-white" />
           </div>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+      <div className="group bg-white/80 dark:bg-white/5 p-6 rounded-2xl shadow-sm hover:shadow-md border border-gray-200/50 dark:border-white/10 backdrop-blur-xl transform hover:-translate-y-1 transition-all duration-300">
         <div className="flex justify-between items-start">
           <div>
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">보유 종목 수</p>
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
-              {totalStocks} <span className="text-lg font-normal text-gray-500">종목</span>
+            <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1.5">보유 종목 수</p>
+            <h3 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+              {totalStocks} <span className="text-lg font-medium text-slate-400">종목</span>
             </h3>
           </div>
-          <div className="p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
-            <Briefcase size={24} className="text-primary-600 dark:text-primary-400" />
+          <div className="p-3 bg-blue-50/80 dark:bg-blue-500/10 rounded-xl border border-blue-100 dark:border-blue-500/20 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/20 transition-colors">
+            <Briefcase size={24} className="text-blue-600 dark:text-blue-400" />
           </div>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-        <div className="flex justify-between items-start mb-4">
+      <div className="group bg-white/80 dark:bg-white/5 p-6 rounded-2xl shadow-sm hover:shadow-md border border-gray-200/50 dark:border-white/10 backdrop-blur-xl transform hover:-translate-y-1 transition-all duration-300">
+        <div className="flex justify-between items-start mb-5">
           <div>
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">가장 큰 비중의 섹터</p>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+            <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1.5">가장 큰 비중의 섹터</p>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
               {sectors.length > 0 ? sectors[0].name : '-'}
             </h3>
           </div>
-          <div className="p-3 bg-purple-50 dark:bg-purple-900/30 rounded-lg">
+          <div className="p-3 bg-purple-50/80 dark:bg-purple-500/10 rounded-xl border border-purple-100 dark:border-purple-500/20 group-hover:bg-purple-100 dark:group-hover:bg-purple-500/20 transition-colors">
             <PieChart size={24} className="text-purple-600 dark:text-purple-400" />
           </div>
         </div>
         
         {sectors.length > 0 && (
-          <div className="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700 flex overflow-hidden">
+          <div className="w-full bg-slate-100 rounded-full h-2.5 dark:bg-white/10 flex overflow-hidden shadow-inner">
             {sectors.map((sector, index) => {
-              const colors = ['bg-primary-600', 'bg-purple-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500'];
+              const colors = ['bg-primary-500', 'bg-purple-500', 'bg-emerald-400', 'bg-amber-400', 'bg-rose-400'];
               return (
                 <div 
                   key={sector.name} 
-                  className={`h-2.5 ${colors[index % colors.length]}`} 
+                  className={`h-2.5 ${colors[index % colors.length]} transition-all duration-1000 ease-out`} 
                   style={{ width: `${sector.percentage}%` }}
                   title={`${sector.name} (${sector.percentage.toFixed(1)}%)`}
                 ></div>

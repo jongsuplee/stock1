@@ -42,27 +42,27 @@ function App() {
   return (
     <div className="min-h-screen pb-12 transition-colors duration-200">
       {/* 헤더 네비게이션 */}
-      <nav className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800">
+      <nav className="bg-white/70 dark:bg-[#0f172a]/70 backdrop-blur-xl sticky top-0 z-50 border-b border-gray-200/80 dark:border-white/10 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
-            <div className="flex items-center gap-2">
-              <div className="bg-primary-600 p-2 rounded-lg">
+            <div className="flex items-center gap-3">
+              <div className="bg-gradient-to-br from-primary-500 to-primary-700 p-2 rounded-xl shadow-lg shadow-primary-500/30">
                 <TrendingUp className="text-white" size={24} />
               </div>
-              <span className="font-bold text-xl tracking-tight text-gray-900 dark:text-white">
+              <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white">
                 스마트 주식 가계부
               </span>
             </div>
             <div className="flex items-center gap-4">
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-white transition-colors">
                 <Github size={20} />
               </a>
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                className="p-2.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 hover:scale-105 active:scale-95 transition-all duration-200"
                 aria-label="테마 전환"
               >
-                {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+                {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
               </button>
             </div>
           </div>

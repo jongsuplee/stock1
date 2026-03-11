@@ -79,13 +79,13 @@ ${stocks.length === 0 ? '보유 종목 없음' : stocks.map(s => `- ${s.name} ($
 
   if (!isApiKeySet) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 h-full flex flex-col items-center justify-center text-center">
-        <div className="w-16 h-16 bg-blue-50 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4">
-          <Key className="text-primary-600 dark:text-primary-400" size={32} />
+      <div className="bg-white/80 dark:bg-white/5 rounded-2xl shadow-sm border border-gray-200/50 dark:border-white/10 p-10 h-full flex flex-col items-center justify-center text-center backdrop-blur-xl transition-all">
+        <div className="w-20 h-20 bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-500/20 dark:to-purple-500/20 rounded-full flex items-center justify-center mb-6 shadow-inner ring-4 ring-white/50 dark:ring-white/5">
+          <Key className="text-primary-600 dark:text-primary-400" size={36} />
         </div>
-        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">AI 상담 기능 활성화</h3>
-        <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-sm">
-          포트폴리오 맞춤형 상담을 받으려면 Google Gemini API Key가 필요합니다. 키는 브라우저에만 안전하게 저장됩니다.
+        <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">AI 상담 기능 활성화</h3>
+        <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-sm leading-relaxed">
+          내 포트폴리오를 기반으로 한 맞춤형 상담을 받기 위해 Google Gemini API Key를 입력해주세요. 안전하게 로컬에만 보관됩니다.
         </p>
         <form onSubmit={handleSaveKey} className="w-full max-w-sm flex gap-2">
           <input
@@ -93,14 +93,14 @@ ${stocks.length === 0 ? '보유 종목 없음' : stocks.map(s => `- ${s.name} ($
             value={tempKey}
             onChange={(e) => setTempKey(e.target.value)}
             placeholder="AI Studio API Key 입력"
-            className="flex-1 rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-700 dark:border-gray-600 px-4 py-2 border"
+            className="flex-1 rounded-xl border border-gray-200 dark:border-white/10 px-4 py-3 bg-white/50 dark:bg-slate-800/50 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none transition-all duration-200"
             required
           />
           <button
             type="submit"
-            className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors shadow-sm font-medium whitespace-nowrap"
+            className="px-6 py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transform hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-md font-semibold whitespace-nowrap"
           >
-            저장
+            연결
           </button>
         </form>
       </div>
@@ -108,77 +108,79 @@ ${stocks.length === 0 ? '보유 종목 없음' : stocks.map(s => `- ${s.name} ($
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 h-[600px] flex flex-col overflow-hidden">
-      <div className="p-4 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <Bot className="text-primary-600 dark:text-primary-400" size={24} />
-          <h3 className="font-bold text-gray-900 dark:text-white">AI 투자 컨설턴트</h3>
+    <div className="bg-white/80 dark:bg-white/5 rounded-2xl shadow-sm border border-gray-200/50 dark:border-white/10 h-[650px] flex flex-col overflow-hidden backdrop-blur-xl transition-all">
+      <div className="p-4 border-b border-gray-200/50 dark:border-white/10 bg-white/50 dark:bg-white/5 flex justify-between items-center backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <div className="p-2 bg-gradient-to-br from-primary-500 to-purple-600 rounded-lg shadow-sm">
+            <Bot className="text-white" size={20} />
+          </div>
+          <h3 className="font-bold text-slate-900 dark:text-white tracking-tight">AI 투자 컨설턴트</h3>
         </div>
         <button 
           onClick={handleResetKey}
-          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700"
+          className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-white/10 active:scale-95"
           title="API Key 재설정"
         >
           <RefreshCw size={16} />
         </button>
       </div>
       
-      <div className="flex-1 overflow-y-auto p-4 space-y-6 bg-gray-50/30 dark:bg-gray-900/20">
+      <div className="flex-1 overflow-y-auto p-5 space-y-6 bg-slate-50/50 dark:bg-transparent">
         {messages.map((message, index) => (
           <div key={index} className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             {message.role === 'model' && (
-              <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center flex-shrink-0 mt-1">
-                <Bot size={16} className="text-primary-600 dark:text-primary-400" />
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-500/30 dark:to-purple-500/30 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-white/50 dark:border-white/10">
+                <Bot size={16} className="text-primary-700 dark:text-primary-300" />
               </div>
             )}
             
-            <div className={`max-w-[75%] rounded-2xl p-4 shadow-sm ${
+            <div className={`max-w-[80%] rounded-2xl p-4 shadow-sm ${
               message.role === 'user' 
-                ? 'bg-primary-600 text-white rounded-tr-sm' 
-                : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-gray-700 rounded-tl-sm'
+                ? 'bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-tr-sm shadow-primary-500/20' 
+                : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-gray-100 dark:border-white/5 rounded-tl-sm'
             }`}>
-              <div className="text-sm whitespace-pre-wrap leading-relaxed">
+              <div className="text-[15px] whitespace-pre-wrap leading-[1.6]">
                 {message.content}
               </div>
             </div>
             
             {message.role === 'user' && (
-              <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center flex-shrink-0 mt-1">
-                <User size={16} className="text-emerald-600 dark:text-emerald-400" />
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-500 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-white/20">
+                <User size={16} className="text-white" />
               </div>
             )}
           </div>
         ))}
         {isLoading && (
-          <div className="flex gap-3 justify-start">
-            <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center flex-shrink-0 mt-1">
-              <Bot size={16} className="text-primary-600 dark:text-primary-400" />
+          <div className="flex gap-3 justify-start animate-pulse">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-500/30 dark:to-purple-500/30 flex items-center justify-center flex-shrink-0 mt-1 border border-white/50 dark:border-white/10">
+              <Bot size={16} className="text-primary-700 dark:text-primary-300" />
             </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl rounded-tl-sm p-4 shadow-sm flex items-center gap-2">
-              <Loader2 className="animate-spin text-primary-600 dark:text-primary-400" size={16} />
-              <span className="text-sm text-gray-500 dark:text-gray-400">명쾌한 분석을 로딩 중입니다...</span>
+            <div className="bg-white dark:bg-slate-800 border border-gray-100 dark:border-white/5 rounded-2xl rounded-tl-sm p-4 shadow-sm flex items-center gap-3">
+              <Loader2 className="animate-spin text-primary-500" size={18} />
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400">포트폴리오 분석 중...</span>
             </div>
           </div>
         )}
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="p-4 border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
+      <div className="p-4 border-t border-gray-200/50 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md">
         <form onSubmit={handleSendMessage} className="flex gap-2">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="포트폴리오에 대해 무엇이든 물어보세요..."
+            placeholder="포트폴리오나 투자에 대해 무엇이든 물어보세요..."
             disabled={isLoading}
-            className="flex-1 rounded-full border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 dark:bg-gray-700 dark:border-gray-600 px-5 py-3 border disabled:opacity-50"
+            className="flex-1 rounded-full border border-gray-200 dark:border-white/10 px-5 py-3.5 bg-white/50 dark:bg-slate-800/50 shadow-inner focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 outline-none transition-all duration-200 disabled:opacity-50 text-slate-900 dark:text-white placeholder:text-slate-400"
           />
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
-            className="p-3 bg-primary-600 text-white rounded-full hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0"
+            className="p-3.5 bg-primary-600 text-white rounded-full hover:bg-primary-700 hover:scale-105 active:scale-95 transition-all shadow-md disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0"
           >
-            <Send size={20} className={isLoading ? "oapcity-0" : ""} />
+            <Send size={20} className={isLoading ? "opacity-0" : ""} />
             {isLoading && <Loader2 size={20} className="animate-spin absolute" />}
           </button>
         </form>
